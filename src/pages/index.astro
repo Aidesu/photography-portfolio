@@ -1,11 +1,43 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+  <h1 class="font-light text-2xl text-center">
+    ー Home ー
+  </h1>
+<hr class="w-[75%] mx-auto mt-10 mb-20">
+<section class="flex flex-col gap-10">
+  <article class="h-160 flex justify-center w-[70%] mx-auto bg-gray-200 rounded-sm relative">
+    <div class="p-8 flex flex-col justify-between items-center w-full gap-10 absolute h-full backdrop-blur-xs bg-black/5 rounded-sm">
+      <h2 class="font-light text-5xl self-end text-[hsl(0_0%_100%)]">Photography portfolio</h2>
+      <div class="flex flex-col items-center gap-8">
+        <h2 class="font-regular text-3xl text-[hsl(0_0%_100%)]">Accéder aux archives photo</h2>
+      <a href="/gallery" class="bg-white p-2 rounded-lg h-9 w-32 flex justify-center items-center gap-2">
+        <p>Learn more</p> <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="hsl(0_0%_0%)"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg>
+      </a>
+      </div>
+      <h3 class="self-end text-[hsl(0_0%_95%)]">FOUGERON Adrien</h3>
+    </div>
+    <img class="w-full object-bottom object-cover rounded-sm" src="/img/B2D9066E-C956-40E2-B3BF-082A97F68310.jpg" alt="">
+    </article>
+    <article class="h-80 flex justify-between w-[70%] mx-auto bg-gray-200 rounded-sm">
+    <div class="p-8 flex flex-col justify-between w-[60%] bg-[hsl(0_0%_95%)]">
+      <h2 class="font-light text-3xl">Suivez mes dernières œuvres !</h2>
+      <a href="/news" class="bg-[hsl(0_0%_100%)] p-2 rounded-lg h-9 w-32 flex justify-center items-center gap-2">
+        <p>Learn more</p> <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="hsl(0_0%_0%)"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg>
+      </a>
+    </div>
+    <img class="w-[40%] object-center object-cover rounded-r-sm" src="/img/IMG_9373.jpg" alt="">
+    </article>
+    <article class="h-80 flex justify-between w-[70%] mx-auto bg-[hsl(0_0%_95%)] rounded-sm">
+      <img class="w-[40%] object-center object-cover rounded-l-sm" src="/img/E39CDCA2-51CA-43DB-871A-2352BBDBD536.jpg" alt="">
+    <div class="p-8 flex flex-col justify-between w-[60%]">
+      <h2 class="font-light text-3xl">Who am I ?</h2>
+      <a href="/about" class="bg-white p-2 rounded-lg h-9 w-32 flex justify-center items-center gap-2">
+        <p>Learn more</p> <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="hsl(0_0%_0%)"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg>
+      </a>
+    </div>
+    </article>
+</section>
 </Layout>

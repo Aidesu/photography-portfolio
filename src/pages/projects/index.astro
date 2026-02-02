@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const projects = [
+  {
+    id: 1,
+    title: "Passages",
+    date: 2025,
+    location: "japan",
+    img: "3"
+  },
+  {
+    id: 2,
+    title: "Art Français",
+    date: 2025,
+    location: "Montpellier",
+    img: "5"
+  },
+  {
+    id: 3,
+    title: "Drift Culture",
+    date: 2025,
+    location: "Japan",
+    img: "9"
+  },
+  {
+    id: 3,
+    title: "Comercial",
+    date: 2026,
+    location: "Business",
+    img: "12"
+  }
+]
+
+---
+
+<Layout>
+  <h1 class="font-light text-2xl text-center">
+    ー Projects ー
+  </h1>
+<hr class="w-[75%] mx-auto mt-10 mb-20">
+  <section class="w-[75%] mx-auto grid grid-cols-3 gap-5">
+    {projects.map((data) => (
+        <article class="flex-col flex justify-between h-100 rounded-t-sm mb-25">
+          <img class="h-full rounded-t-sm object-cover object-center z-0" src={`/img/${data.img}.jpg`} alt="Japan red train">
+          <div class="flex justify-between bg-[hsl(0_0%_95%)] p-4 rounded-b-sm text-center">
+            <h2 class="text-3xl mb-4 z=10">{data.title}</h2>
+            <p>{data.date}<br>{data.location}</p>
+          </div>
+        </article>
+    ))}
+  </section>
+</Layout>

@@ -1,0 +1,245 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const pic = [
+  {
+    id: 1,
+    name: "4F4F059D-4C26-4233-A64E-A47CF73FEC24",
+    aria: 'Chemin Japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 2,
+    name: "4F14AFEC-4ABF-4A55-80A1-9EF8AC2CFB01",
+    aria: 'Pont Japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest', 'River'
+    ]
+  },
+  {
+    id: 3,
+    name: "9B9AE39A-6AA5-4CC7-BB42-F42C166E7F70",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 4,
+    name: "889E7DC7-7F20-4314-B280-3E2DFAD7F1CC",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 5,
+    name: "755386FA-C2BF-4F73-B1FA-D7CD4741A643",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 6,
+    name: "B2D9066E-C956-40E2-B3BF-082A97F68310",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 7,
+    name: "B6C40535-403C-4E17-9934-DAE1062ADFB7",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 8,
+    name: "BCD74BE8-3F8A-4EDC-B2E1-FA5076018518",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 9,
+    name: "E39CDCA2-51CA-43DB-871A-2352BBDBD536",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },{
+    id: 10,
+    name: "IMG_9373",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 11,
+    name: "1",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 12,
+    name: "2",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 13,
+    name: "3",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 14,
+    name: "4",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 23,
+    name: "13",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 15,
+    name: "5",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 16,
+    name: "6",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 17,
+    name: "7",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 18,
+    name: "8",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 19,
+    name: "9",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 20,
+    name: "10",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 21,
+    name: "11",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  {
+    id: 22,
+    name: "12",
+    aria: 'Chemin japonais',
+    location: 'japan',
+    tag: [
+      'Nature', 'Day', 'Forest'
+    ]
+  },
+  ];
+
+  const category = [
+    "All", "Nature", "Day", "Night", 'Forest', 'Automobile', 'Urbain', 'Urbex', 'City', 'Astro', 'Aesthetic'
+  ];
+---
+
+
+
+<Layout>
+  <h1 class="font-light text-2xl text-center">
+    ー Gallery ー
+  </h1>
+<hr class="w-[75%] mx-auto mt-10">
+<nav>
+    <ul class="flex gap-15 justify-center mt-5 mb-10">
+      {category.map((category) => (
+        <li><a href="#">{category}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <section class="flex flex-wrap gap-4 w-[95%] mx-auto justify-center mt-5 mb-5">
+    {pic.map((data) => (
+  <a href={`/gallery/${data.id}`}>
+    <img
+    key={data}
+    class="h-110 hover:scale-103 duration-300 transition-transform"
+    src={"/img/" +data.name + ".jpg"}
+    alt="image"
+    loading="lazy"
+  />
+  </a>
+))}
+  </section>
+</Layout>

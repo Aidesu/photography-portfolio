@@ -1,23 +1,77 @@
+---
+// Importation du fichier CSS qui contient Tailwind
+import '../styles/global.css';
+---
+
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Portfolio Adrien Fougeron</title>
+    </head>
+
+    <body class= "text-gray-900 antialiased bg-[hsl(0_0%_90%)]">
+		<header class="flex justify-between h-20 items-center p-5 w-[90%] fixed top-0 right-1/2 bg-[hsl(0_0%_90%_/_0.85)] translate-x-1/2 backdrop-blur-md z-100">
+			<h1 class="text-4xl justify-start font-extralight w-[33%]"><a href="/">Adrien Fougeron</a></h1>
+			<ul class="flex justify-center w-[33%] gap-10">
+                <li><a class="font-normal hover:font-bold duration-200 transform-translate text-xl" href="/">Home</a></li>
+				<li><a class="font-normal hover:font-bold duration-200 transform-translate text-xl" href="/news">News</a></li>
+				<li><a class="font-normal hover:font-bold duration-200 transform-translate text-xl" href="/about">Bio</a></li>
+                <li><a class="font-normal hover:font-bold duration-200 transform-translate text-xl" href="/gallery">Gallery</a></li>
+                <li><a class="font-normal hover:font-bold duration-200 transform-translate text-xl" href="/projects">Projects</a></li>
+				<li><a class="font-normal hover:font-bold duration-200 transform-translate text-xl" href="/contact">Contact</a></li>
+			</ul>
+            <ul class="flex justify-end w-[33%] gap-4">
+                <li><a class="" href="https://www.instagram.com/"><img class="w-6 h-6" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/500px-Instagram_icon.png" alt=""></a></li>
+                <li><a class="" href="https://www.pinterest.com/"><img class="w-6 h-6" src="https://brandlogos.net/wp-content/uploads/2014/10/pinterest_icon-logo_brandlogos.net_sbelb.png" alt=""></a></li>
+                <li><a class="" href="https://www.instagram.com/"><img class="w-6 h-6" src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/discord-round-color-icon.png" alt=""></a></li>
+                <li><a class="" href="https://www.instagram.com/"><img class="w-6 h-6" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/LinkedIn_icon.svg/3840px-LinkedIn_icon.svg.png" alt=""></a></li>
+            </ul>
+		</header>
+        <main class="mt-25">
+            <slot />
+        </main>
+    </body>
+    <hr class="w-[75%] mx-auto mt-50 mb-20">
+    <footer>
+        <div class="flex justify-around h-50 p-20 mb-25">
+            <ul>
+            <li><h3 class="text-xl mb-2 font-bold">Mentions Legales</h3></li>
+            <li><a href=""></a></li>
+            <li><a href=""></a></li>
+        </ul>
+        <ul>
+            <li><a href="/projects">Projects</a></li>
+			<li><a href="/news">News</a></li>
+			<li><a href="/gallery">Gallery</a></li>
+        </ul>
+        <ul>
+            <li><a href="/about">Bio</a></li>
+            <li><a href="/login">Login</a></li>
+			<li><a href="/contact">Contact</a></li>
+        </ul>
+        <ul>
+            <li><h2 class="text-xl mb-2 font-bold">Retrouver moi sur mes reseaux</h2></li>
+            <ol class="flex gap-3">
+                <li><a class="" href="https://www.instagram.com/" target="_blank"><img class="w-8 h-8" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/500px-Instagram_icon.png" alt=""></a></li>
+            <li><a class="" href="https://www.pinterest.com/"><img class="w-8 h-8" src="https://brandlogos.net/wp-content/uploads/2014/10/pinterest_icon-logo_brandlogos.net_sbelb.png" alt=""></a></li>
+                <li><a class="" href="https://www.instagram.com/"><img class="w-8 h-8" src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/discord-round-color-icon.png" alt=""></a></li>
+                <li><a class="" href="https://www.instagram.com/"><img class="w-8 h-8" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/LinkedIn_icon.svg/3840px-LinkedIn_icon.svg.png" alt=""></a></li>
+            </ol>
+        </ul>
+        </div>
+        <p class="text-center h-50">Site created by <a class="text-pink-400" href="https://deafiaa.com/" target="_blank">Carla Deafiaa</a></p>
+    </footer>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+    html,
+    body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+    }
 </style>
