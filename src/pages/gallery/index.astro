@@ -222,7 +222,7 @@ const pic = [
     ー Gallery ー
   </h1>
 <hr class="w-[75%] mx-auto mt-10">
-<nav>
+  <nav>
     <ul class="flex gap-15 justify-center mt-5 mb-10">
       {category.map((category) => (
         <li><a href="#">{category}</a></li>
@@ -230,16 +230,139 @@ const pic = [
     </ul>
   </nav>
   <section class="flex flex-wrap gap-4 w-[95%] mx-auto justify-center mt-5 mb-5">
-    {pic.map((data) => (
-  <a href={`/gallery/${data.id}`}>
-    <img
-    key={data}
-    class="h-110 hover:scale-103 duration-300 transition-transform"
-    src={"/img/" +data.name + ".jpg"}
-    alt="image"
+    <!-- ############## AI GENERATION ############## -->
+    <div
+  id="lightbox"
+  class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-[999] opacity-0 transition-opacity duration-300"
+>
+  <button
+    id="closeBtn"
+    class="absolute top-6 right-6 text-white text-3xl"
+    aria-label="Close"
+  >
+    ✕
+  </button>
+  <button
+    id="prevBtn"
+    class="absolute left-6 text-white text-4xl ml-15"
+  >
+    ‹
+  </button>
+  <img
+    id="lightboxImg"
+    class="max-h-[90%] max-w-[90%] object-contain transition-transform duration-300 ease-in-out scale-90"
+    src=""
+    alt=""
+  />
+  <button
+    id="nextBtn"
+    class="absolute right-6 text-white text-4xl mr-15"
+  >
+    ›
+  </button>
+</div>
+  <!-- ########################################### -->
+    {pic.map((data, index) => (
+  <img
+    data-index={index}
+    class="h-110 hover:scale-103 cursor-pointer duration-300 transition-transform"
+    src={"/img/" + data.name + ".jpg"}
+    alt={data.aria}
     loading="lazy"
   />
-  </a>
 ))}
+
   </section>
 </Layout>
+
+
+<script>
+  // ############## AI GENERATION ##############
+  const images = Array.from(document.querySelectorAll("section img"));
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const closeBtn = document.getElementById("closeBtn");
+
+  let currentIndex = 0;
+  let isAnimating = false;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    lightboxImg.src = images[index].src;
+    lightbox.classList.remove("hidden");
+    setTimeout(() => {
+      lightbox.classList.add("flex", "opacity-100");
+      lightbox.classList.remove("opacity-0");
+    }, 10);
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.add("opacity-0");
+    lightbox.classList.remove("opacity-100");
+    setTimeout(() => {
+      lightbox.classList.add("hidden");
+      lightbox.classList.remove("flex");
+    }, 300);
+    document.body.style.overflow = "";
+  }
+
+  function slideTo(nextIndex, direction) {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    const offset = direction === "next" ? 100 : -100;
+
+    lightboxImg.style.transform = `translateX(${ -offset }%)`;
+    lightboxImg.style.opacity = 0;
+
+    setTimeout(() => {
+      currentIndex = nextIndex;
+      lightboxImg.src = images[currentIndex].src;
+
+      lightboxImg.style.transition = "none";
+      lightboxImg.style.transform = `translateX(${offset}%)`;
+      lightboxImg.style.opacity = 0;
+
+      void lightboxImg.offsetWidth;
+
+      // slide-in
+      lightboxImg.style.transition = "transform 0.3s ease-in-out, opacity 0.3s ease-in-out";
+      lightboxImg.style.transform = "translateX(0%)";
+      lightboxImg.style.opacity = 1;
+
+      setTimeout(() => {
+        isAnimating = false;
+      }, 300);
+    }, 300);
+  }
+
+  function showNext() {
+    const nextIndex = (currentIndex + 1) % images.length;
+    slideTo(nextIndex, "next");
+  }
+
+  function showPrev() {
+    const prevIndex = (currentIndex - 1 + images.length) % images.length;
+    slideTo(prevIndex, "prev");
+  }
+
+  images.forEach((img, index) => {
+    img.addEventListener("click", () => openLightbox(index));
+  });
+
+  nextBtn.addEventListener("click", showNext);
+  prevBtn.addEventListener("click", showPrev);
+  closeBtn.addEventListener("click", closeLightbox);
+
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.classList.contains("hidden")) return;
+    if (e.key === "ArrowRight") showNext();
+    if (e.key === "ArrowLeft") showPrev();
+    if (e.key === "Escape") closeLightbox();
+  });
+  // ###########################################
+</script>
+

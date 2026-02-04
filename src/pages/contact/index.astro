@@ -6,5 +6,23 @@ import Layout from '../../layouts/Layout.astro';
   <h1 class="font-light text-2xl text-center">
     ー Contact ー
   </h1>
-<hr class="w-[75%] mx-auto mt-10 mb-20">
+<hr class="w-[75%] mx-auto mt-10 mb-10">
+<form class="w-[50%] bg-[hsl(0_0%_95%)] pt-12 p-6 mx-auto rounded-xl flex flex-col gap-8 items-center" action="">
+  <ul class="flex flex-col gap-4 w-[80%] mx-auto">
+    <li class="flex justify-between items-center">
+      <label for="username">
+        Prenom et nom
+      </label>
+      <input type="text" class="p-2 px-4 w-90 bg-[hsl(0_0%_100%)] rounded-lg" placeholder="Enter your first name and last name here...">
+    </li>
+    <li class="flex justify-between items-start">
+      <label for="password">
+        Message
+      </label>
+      <textarea name="msg" id="msg" class="px-4 p-2 h-50 w-90 bg-[hsl(0_0%_100%)] rounded-lg" placeholder="Enter your message here..." />
+        
+    </li>
+  </ul>
+  <button type="submit" class="bg-[hsl(0_0%_100%)] p-2 px-6 rounded-lg">Envoyer</button>
+</form>
 </Layout>
